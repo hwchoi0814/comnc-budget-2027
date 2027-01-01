@@ -283,6 +283,8 @@ function show(n,top){[1,2].forEach(function(k){var on=k===n;$('t'+k).setAttribut
 [1,2].forEach(function(k){$('t'+k).onclick=function(){show(k,true);try{history.replaceState(null,'',k===2?'#expense':'#income')}catch(e){}}});
 if(location.hash==='#expense')show(2);
 document.querySelectorAll('.all').forEach(function(b){b.onclick=function(){var d=b.closest('section').querySelectorAll('details'),o=b.textContent==='모두 펼치기';d.forEach(function(x){x.open=o});b.textContent=o?'모두 접기':'모두 펼치기'}});
+function end(){if(Date.now()<Date.parse('2027-01-03T15:00:00+09:00'))return;document.querySelector('.top').hidden=true;document.querySelector('main').innerHTML='<section><div class="tot"><h2>공개 기간이 끝났습니다</h2><p>이 자료는 2027년 1월 3일 오후 3시까지 공개했습니다. 궁금하신 점은 재정위원회에 문의해 주세요.</p></div></section>';clearInterval(tm)}
+var tm=setInterval(end,15000);end();
 </script>
 </body>
 </html>
