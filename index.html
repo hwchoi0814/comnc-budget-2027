@@ -64,6 +64,7 @@ h4{font-size:16px;font-weight:600;line-height:1.4}
 .no{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--mut)}
 .no h3,.no h4{font-weight:500;font-size:16px}
 .no i{font-size:14px;white-space:nowrap}
+.nt{margin-top:8px;font-size:14px;color:var(--mut)}
 .end{margin-top:18px;padding:0 6px;font-size:15px;color:var(--mut)}
 .end p+p{margin-top:8px}
 @media(max-width:365px){.g span{font-size:14px}.sub{padding:8px}.it{padding:12px 10px}}
@@ -279,7 +280,7 @@ function big(c){return'<h2>'+c[1]+'</h2>'+L(c).map(function(v){return'<div class
 function small(c,h){h='<'+h+'>'+c[1]+'</'+h+'>';if(!+c[2]&&!+c[3]&&!+c[4])return'<div class="no">'+h+'<i>금액 없음</i></div>';
 var v=L(c),e=c.length>4;if(!e)v.push(['실행율',null]);return h+'<div class="g">'+v.map(function(y){return'<span'+(y[2]?' class="m"':'')+'><i>'+y[0].replace('실제 ','')+'</i>'+(y[1]===null?P(c[3],c[2])||'–':W(y[1]))+'</span>'}).join('')+'</div>'+(e?chips(c):'')}
 [[I,'p1','수입 합계'],[X,'p2','지출 합계']].forEach(function(z){var t=['0',z[2]],G=[];z[0].split('\n').forEach(function(l){var c=l.split('|');if(c[0]==='0'){for(var i=2;i<c.length;i++)t[i]=(t[i]||0)+ +c[i];G.push({c:c,k:[],n:0})}else{var g=G[G.length-1];g.n++;if(c[0]==='1')g.k.push({c:c,k:[]});else g.k[g.k.length-1].k.push(c)}});
-var s=document.getElementById(z[1]);s.querySelector('.tot').innerHTML=big(t);s.querySelector('.list').innerHTML=G.map(function(g){return'<details class="card"><summary>'+big(g.c)+'<div class="more" data-n="'+g.n+'"></div></summary><div class="sub">'+g.k.map(function(k){return'<div class="it">'+small(k.c,'h3')+(k.k.length?'<div class="in">'+k.k.map(function(u){return'<div class="s">'+small(u,'h4')+'</div>'}).join('')+'</div>':'')+'</div>'}).join('')+'</div></details>'}).join('')});
+var s=document.getElementById(z[1]);s.querySelector('.tot').innerHTML=big(t);s.querySelector('.list').innerHTML=G.map(function(g){return'<details class="card"><summary>'+big(g.c)+'<div class="more" data-n="'+g.n+'"></div></summary><div class="sub">'+g.k.map(function(k){return'<div class="it">'+small(k.c,'h3')+(+k.c[3]&&k.k.some(function(u){return u[3]===''})?'<p class="nt">※ 26년 결산은 부서 합계만 있습니다.</p>':'')+(k.k.length?'<div class="in">'+k.k.map(function(u){return'<div class="s">'+small(u,'h4')+'</div>'}).join('')+'</div>':'')+'</div>'}).join('')+'</div></details>'}).join('')});
 var $=function(i){return document.getElementById(i)};
 function show(n,top){[1,2].forEach(function(k){var on=k===n;$('t'+k).setAttribute('aria-selected',on);$('p'+k).hidden=!on});if(top)scrollTo(0,0)}
 [1,2].forEach(function(k){$('t'+k).onclick=function(){show(k,true);try{history.replaceState(null,'',k===2?'#expense':'#income')}catch(e){}}});
